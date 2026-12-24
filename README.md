@@ -1,11 +1,15 @@
-# Sliplane CLI
+# Sliplane CLI: deploy containers, Postgres and S3 from your terminal
+
+[![Sliplane CLI: deploy containers, Postgres and S3 from your terminal](docs/og-image.png)](https://spacecorps.github.io/Sliplane-Cli/)
 
 [![Release](https://img.shields.io/github/v/release/SpaceCorps/Sliplane-Cli?color=blue&label=version)](https://github.com/SpaceCorps/Sliplane-Cli/releases/latest)
 [![CI](https://github.com/SpaceCorps/Sliplane-Cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/Sliplane-Cli/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-online-success)](https://spacecorps.github.io/Sliplane-Cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Manage [Sliplane](https://sliplane.io) servers, services, PostgreSQL databases and S3 buckets from your terminal, or let an AI agent do it. A single static binary built in Rust, covering the whole Sliplane API (v0, OpenAPI spec 0.13.0).
+**Sliplane CLI** manages [Sliplane](https://sliplane.io) servers, services, PostgreSQL databases and S3 buckets from your terminal, or lets an AI agent do it. It is one native Rust binary and covers the whole Sliplane API (v0, OpenAPI spec 0.13.0).
+
+[Install](#install) · [Quickstart](#get-started) · [Commands](#command-reference) · [Documentation](https://spacecorps.github.io/Sliplane-Cli/) · [AI agent guide](https://spacecorps.github.io/Sliplane-Cli/llms.txt)
 
 ## Install
 
@@ -84,7 +88,7 @@ Output is YAML. Add `--json` to any command for JSON. Errors go to stderr as a J
 
 ## Highlights
 
-- ⚡ **Sub-3ms Startup**: Compiled as a native static binary with zero runtime dependencies. Executes in ~1–3 ms (compared to ~75 ms for managed runtimes).
+- ⚡ **Single Native Binary**: Written in Rust, with no .NET, Node.js or Python runtime to install.
 - 🔐 **OS Keystore Integration**: API keys live in native OS vaults (macOS Keychain, Linux Secret Service / Keyutils, Windows DPAPI), never in a config file.
 - 🌐 **Full 65-Endpoint API Coverage**: Complete command surface across compute servers, web services, managed PostgreSQL databases, S3 object storage buckets, and OAuth clients.
 - 🤖 **AI Agent Native**: Machine-readable `--json` output, standardized error envelopes with stable exit codes, and explicit `llms.txt` agent guidance.
@@ -243,7 +247,7 @@ Errors are output to `stderr` as structured envelopes with stable exit codes:
 ```json
 {
   "code": "auth_required",
-  "message": "Token expired or missing.",
+  "error": "Token expired or missing.",
   "remediation": "Run 'sliplane login default' to authenticate."
 }
 ```
@@ -319,7 +323,7 @@ For web-based LLMs and crawlers, refer to [llms.txt](https://spacecorps.github.i
 
 | Variable | Description | Default |
 |:---|:---|:---|
-| `SLIPLANE_CONFIG_DIR` | Custom directory path for `config.yaml` | `~/.config/sliplane` (or OS equivalent) |
+| `SLIPLANE_CONFIG_DIR` | Custom directory path for `config.yaml` | `~/.config/sliplane-cli` (or OS equivalent) |
 | `SLIPLANE_SECRET_STORE` | Force specific credential store: `dpapi`, `keychain`, `libsecret`, `plaintext` | Auto-detected |
 | `SLIPLANE_ALLOW_PLAINTEXT_STORE` | Set to `1` to allow a chmod 0600 file store on headless Linux without DBus/SecretService | `0` |
 | `SLIPLANE_API_URL` | Override the API base URL (useful for integration testing against mocks) | `https://ctrl.sliplane.io/v0` |
@@ -330,8 +334,21 @@ For web-based LLMs and crawlers, refer to [llms.txt](https://spacecorps.github.i
 
 ---
 
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [Cloudflare CLI](https://github.com/SpaceCorps/Cloudflare-Cli) | DNS, zones, page rules and cache purge on the Cloudflare v4 API. |
+| [Storage CLI](https://github.com/SpaceCorps/Storage-Cli) | Upload files and folders to Azure Blob Storage with zip and SAS links. |
+| [Bugsink CLI](https://github.com/SpaceCorps/Bugsink-Cli) | Work with the self-hosted Bugsink error tracker. |
+| [Notify CLI](https://github.com/SpaceCorps/Notify-Cli) | Send notifications to Slack webhooks, email, system alerts and message boxes. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
+
+---
+
 ## Contributing & License
 
 Contributions are welcome! Please submit issues and pull requests to [SpaceCorps/Sliplane-Cli](https://github.com/SpaceCorps/Sliplane-Cli).
 
-Dual-licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).
