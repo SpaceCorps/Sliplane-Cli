@@ -1,0 +1,39 @@
+/* Opt in after the legacy CLI docs theme and page styles. The component library
+ * uses a different accent in dark mode and must not import this override. */
+:root,
+:root.dark,
+html:not([data-theme="light"]) {
+  --accent-foreground: #000;
+  --destructive-foreground: #000;
+  --success-foreground: #000;
+  --info-foreground: #000;
+}
+
+/* These legacy pages keep navy surfaces even when the controls switch themes.
+ * Pages whose surfaces follow the theme keep their own text tokens. */
+:root[data-docs-surface="dark"] {
+  --text-muted: #c0cec8;
+  --text-dim: #a0aec0;
+}
+
+.btn-primary,
+.btn-primary:hover,
+.logo-badge[data-docs-gradient] {
+  color: var(--primary-foreground);
+}
+
+.logo-badge[data-docs-gradient] {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+/* Sky blue and the light theme's dark primary cannot share a readable label. */
+html[data-theme="light"]:not(.dark) .logo-badge[data-docs-gradient] {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+}
+
+/* Two edges keep the indicator distinct from both light and dark surfaces. */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
